@@ -32,13 +32,13 @@ Scope SDD-035. Implement only `automate-brief-e2e-scenarios`. Check tasks only a
 ## 5. CI and device evidence
 
 - [x] 5.1 Add Android PR smoke and main/nightly full workflows with manual dispatch, pinned tools, isolated local backend and bundled test APK. Upload JUnit, per-scenario results and sanitized failure artifacts even on failure. Verify a passing run and an intentionally failing assertion produce the expected CI status, cleanup and downloadable artifacts. Keep existing validation required.
-- [ ] 5.2 Add the API 28 / 2,048 MiB weekly/manual lane. Verify OS/RAM and build identity, run all eight scenarios, collect five process-cold launches and sampled PSS through capture/restart, and publish raw values plus summary. Fail wrong-target or missing-data runs. Record build overhead and avoid an invented performance threshold.
-- [ ] 5.3 Add iOS smoke on main/manual dispatch for sign-in, locale persistence, shared-phone selection and navigation. Verify its simulator/build metadata and publish its exact subset. Keep unsupported airplane-mode checks outside its pass count and describe the remaining iOS journeys.
+- [x] 5.2 Add the API 28 / 2,048 MiB weekly/manual lane. Verify OS/RAM and build identity, run all eight scenarios, collect five process-cold launches and sampled PSS through capture/restart, and publish raw values plus summary. Fail wrong-target or missing-data runs. Record build overhead and avoid an invented performance threshold.
+- [x] 5.3 Add iOS smoke on main/manual dispatch for sign-in, locale persistence, shared-phone selection and navigation. Verify its simulator/build metadata and publish its exact subset. Keep unsupported airplane-mode checks outside its pass count and describe the remaining iOS journeys.
 
 ## 6. Acceptance and handoff
 
-- [ ] 6.1 Run all eight Android scenarios individually and as a suite twice from fresh fixtures on API 34 and API 28. Verify order independence, supplemental regressions, observed server counts, native file retention and both-language 360dp/130-percent layouts. Preserve the first failure on retries and list any NOT RUN checks.
-- [ ] 6.2 Run typecheck, lint, formatting, architecture, the full existing suite, Expo compatibility/config/Doctor, Android bundle export and strict OpenSpec validation. Review production/test boundaries, credential handling and the complete diff. Update only relevant setup/testing docs, traceability and the subsequent-work ledger with executed results and CI artifact links, then prepare the scoped PR.
+- [x] 6.1 Run all eight Android scenarios individually and as a suite twice from fresh fixtures on API 34 and API 28. Verify order independence, supplemental regressions, observed server counts, native file retention and both-language 360dp/130-percent layouts. Preserve the first failure on retries and list any NOT RUN checks.
+- [x] 6.2 Run typecheck, lint, formatting, architecture, the full existing suite, Expo compatibility/config/Doctor, Android bundle export and strict OpenSpec validation. Review production/test boundaries, credential handling and the complete diff. Update only relevant setup/testing docs, traceability and the subsequent-work ledger with executed results and CI artifact links, then prepare the scoped PR.
 
 ## Workflow follow-up
 
