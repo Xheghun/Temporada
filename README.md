@@ -138,6 +138,23 @@ npm run config:check
 
 The test suite covers presentation, navigation, authorization, mock HTTP behavior and persistence/synchronization against real SQLite and files. GitHub Actions runs validation for pull requests and main.
 
+### Automated end-to-end tests
+
+Follow the [E2E setup guide](testing/e2e/README.md) to install the pinned tools, configure an Android emulator and build the isolated test app. Then run:
+
+```sh
+# All eight scenarios from the brief
+npm run e2e:android -- --suite full
+
+# One scenario
+npm run e2e:android -- --scenario 2
+
+# Additional offline, restart and replay checks
+npm run e2e:android -- --suite regressions
+```
+
+These tests use real native storage and a temporary mock server. The guide also covers iOS smoke tests, CI runs and report locations. `npm run test:ci` runs the regression checks; native E2E tests run separately.
+
 I completed manual UI testing on iOS and Android, including TalkBack and a lower-end Android emulator. See [question 3](docs/architecture-answers.md#3-store-review-and-low-end-devices) for the test coverage and remaining measurements.
 
 To exercise slow connections, server errors, lost responses, changed terms or upload failures, start the mock with `MOCK_ENABLE_CONTROLS=1 npm run mock:start`. Available controls and requests are documented in the [mock API guide](mock-server/README.md#development-controls).
