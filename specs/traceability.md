@@ -69,4 +69,10 @@ SDD-023 restores R-HOME after the merged refactor: `home-overview.test.ts` cover
 
 ## Current manual verification
 
-I completed end-to-end UI testing on iOS and Android, including TalkBack and a lower-end Android emulator. The saved results omit the low-end emulator configuration, startup timing and peak memory. The specific Android 9 / 2 GB measurement record remains open in [question 3](../docs/architecture-answers.md#3-store-review-and-low-end-devices).
+I completed end-to-end UI testing on iOS and Android, including TalkBack and a lower-end Android emulator. The later automated API 28 / 2,048 MiB baseline, cold-launch values and sampled PSS are recorded in [question 3](../docs/architecture-answers.md#3-store-review-and-low-end-devices). SDD-035 automated coverage is recorded below.
+
+## Current automated device verification
+
+[SDD-035](../openspec/changes/automate-brief-e2e-scenarios/tasks.md) maps M1–M10 and TEST-01–06/03R in each suite report. [Android acceptance](https://github.com/Xheghun/Temporada/actions/runs/46032253590) passed two complete brief suites on each API, both regression groups, both-language 360dp/130-percent layouts and API 28 measurements. Independent cases passed on both targets; one API 28 scenario-7 timeout is recorded as FLAKY with its [passing fresh rerun](https://github.com/Xheghun/Temporada/actions/runs/46045424049). Original failure artifacts remain available.
+
+[iOS smoke](https://github.com/Xheghun/Temporada/actions/runs/46046606058) passed sign-in, default Spanish, English navigation, locale persistence after termination and shared-phone selection/switching. Its report excludes Android airplane mode, upload/failure journeys and spoken VoiceOver listening. The local regression suite passes 212 tests; production/test configuration guards, real storage and real HTTP coverage remain required.

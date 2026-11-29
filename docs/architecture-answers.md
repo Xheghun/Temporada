@@ -18,9 +18,11 @@ Send minimal opaque identifiers, not passport details or correction text on lock
 
 My main risks are camera/photo permissions and privacy disclosures for store review, plus memory pressure during image decoding and compression on low-end Android. The local mock also needs a production backend before release.
 
-I completed manual end-to-end UI checks on iOS and Android, including a lower-end Android emulator and TalkBack. The saved results omit the low-end emulator’s Android version, RAM setting, startup timing and peak memory, so the specific Android 9 / 2 GB result is still missing.
+I completed manual end-to-end UI checks on iOS and Android, including a lower-end Android emulator and TalkBack. The automated [Android 9 measurement run](https://github.com/Xheghun/Temporada/actions/runs/46032253590) now records API 28, 2,048 MiB configured RAM and 2,046,996 KiB guest memory.
 
-For release validation, I would record those details on an Android 9/API 28 device or emulator with 2 GB RAM, then check large-image capture, low storage, process restart, poor connectivity and queued-file retention. The dependency’s API 24 minimum addresses installation compatibility. Measured behaviour on the target configuration is the performance evidence.
+Five process-cold activity starts took 321, 378, 350, 398 and 453 ms. Home was observed after 10.2–11.1 seconds, including driver startup and polling. Maximum sampled app PSS was 141,875 KiB (138.5 MiB) through capture/compression, restart and reconnect; the measurement journey recorded no app crash or ANR and retained the original pending actions/files. Samples were collected one second after each completed `dumpsys`, so this is a sampled baseline, not a profiler peak or production-build SLA.
+
+These results use the bundled E2E release on a Linux-hosted emulator with inspection enabled. All eight scenarios passed in two complete suites on each Android target, and the supplemental regressions passed on both targets. One independent Android 9 scenario had a driver timeout; its [fresh rerun passed](https://github.com/Xheghun/Temporada/actions/runs/46045424049), with the original failure retained as flaky. Signed production-build profiling and real-device release validation remain separate work. The dependency’s API 24 minimum addresses installation compatibility; measured behaviour on the target configuration supplies the performance evidence.
 
 ## 4. Device binding and device loss
 
