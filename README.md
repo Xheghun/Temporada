@@ -142,6 +142,12 @@ I completed manual UI testing on iOS and Android, including TalkBack and a lower
 
 To exercise slow connections, server errors, lost responses, changed terms or upload failures, start the mock with `MOCK_ENABLE_CONTROLS=1 npm run mock:start`. Available controls and requests are documented in the [mock API guide](mock-server/README.md#development-controls).
 
+## Automated tests
+
+Maestro runs the eight scenarios from the brief against a bundled test app and an isolated mock server. The tests exercise offline actions, uploads, retries, corrections, language preferences and worker switching, checking the real SQLite database and private files across restarts. Android coverage includes API 34 and Android 9 with 2 GB RAM; iOS has a smaller smoke suite. GitHub Actions runs Android smoke tests on pull requests and broader suites on a schedule.
+
+See the [automated testing guide](testing/e2e/README.md) for prerequisites, build and run commands, individual scenarios, iOS smoke tests and test reports. Native E2E tests run separately from `npm run test:ci`.
+
 ## Configuration and deployment
 
 The included mock API is for local development. Production configuration requires HTTPS API and remote-feature-flag URLs. Authentication, job/terms, document review and capture are gated independently; missing or invalid configuration leaves them disabled. Development demo mode does not bypass production gates.
