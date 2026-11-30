@@ -45,7 +45,7 @@ Each SDD task appears in exactly one change checklist, active or archived; the c
 
 ## Historical feature verification
 
-The following entries describe each feature’s original handoff. Later manual testing is recorded below.
+The following entries describe each feature’s original handoff, including limitations at that point. They are historical snapshots; current manual and automated verification is recorded below.
 
 Mock-api: SDD-004/005 implementation evidence for R-API and the backend portions of M3/M4/M6/M7/M8/M10 is in [docs/evidence/mock-api.md](https://github.com/Xheghun/Temporada/blob/cd85eadd9c9fc803c70c4938693c9a827621fec2/docs/evidence/mock-api.md). Mobile acceptance for those invariants is not complete. Scaffold PR #1 was reviewed/merged before this branch; no subsequent feature is started.
 

@@ -31,7 +31,7 @@ The UI redesign, visual refinements, restored Home information, later fixes and 
 
 Before native automation, the application passed 182 automated tests, quality checks and the Android JavaScript export in CI. I also completed manual end-to-end UI checks on iOS and Android, including TalkBack and a lower-end Android emulator. [Question 3](architecture-answers.md#3-store-review-and-low-end-devices) records the manual coverage and the later measured baseline.
 
-The low-end testing documentation review reconciles the recorded manual checks with the outstanding Android 9 / 2 GB measurement record. Verification covers formatting, links and strict OpenSpec checks. The Expo compatibility fix also passed all 182 tests, typecheck, lint, architecture, public config and all 20 Expo Doctor checks. No new device run or performance measurements were collected.
+Before SDD-035, the low-end testing documentation review reconciled the manual checks and identified the then-outstanding Android 9 / 2 GB measurements. Verification covers formatting, links and strict OpenSpec checks. The Expo compatibility fix also passed all 182 tests, typecheck, lint, architecture, public config and all 20 Expo Doctor checks. No new device run or performance measurements were collected.
 
 SDD-035 adds native automation after the assessment cutoff. The local regression suite passes 212 tests, including real SQLite/files, real HTTP and E2E selection/geometry checks. Typecheck, lint, formatting, architecture, strict OpenSpec validation, Expo compatibility/public config, all 20 Doctor checks and Android JavaScript export passed. These checks do not replace native acceptance.
 

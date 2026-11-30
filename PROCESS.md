@@ -10,9 +10,9 @@ The architecture keeps screens separate from services, repositories and native a
 
 ## Verification
 
-GitHub Actions checks branch and commit conventions, TypeScript, lint, formatting, architecture boundaries, tests, Expo configuration and an Android JavaScript export. The latest application change passed 182 tests: 79 component/domain tests, 5 architecture checks, 12 mock API tests and 86 persistence/integration tests.
+GitHub Actions checks branch and commit conventions, TypeScript, lint, formatting, architecture boundaries, tests, Expo configuration and an Android JavaScript export. The regression suite passes 212 tests: 97 component/domain tests, 5 architecture checks, 16 mock API tests, 86 persistence/integration tests and 8 E2E harness tests. Native Maestro journeys run separately from this total.
 
-The native scenario checks covered offline saving, process restart, lost responses, retry backoff, failed uploads, changed terms and shared-phone isolation. I also completed manual end-to-end UI testing on iOS and Android, including TalkBack and a lower-end Android emulator. [Question 3](docs/architecture-answers.md#3-store-review-and-low-end-devices) records the test coverage and the outstanding target-device measurements.
+Maestro automates all eight brief scenarios against a bundled test app, real native storage and an isolated mock server. Two full suites passed on each Android target, API 34 and API 28 with 2 GB RAM, alongside supplemental restart/replay checks and bilingual small-screen layouts. iOS smoke passed sign-in, language persistence and worker switching. The [verification record](specs/traceability.md#current-automated-device-verification) links the executed runs and records one Android driver timeout whose fresh rerun passed; the [testing guide](testing/e2e/README.md) explains how to reproduce them. I also completed manual end-to-end UI testing on iOS and Android, including TalkBack and a lower-end Android emulator. [Question 3](docs/architecture-answers.md#3-store-review-and-low-end-devices) records the test coverage and measured Android 9 / 2 GB baseline.
 
 The original assessment implementation and verification stopped at **299.91 minutes**. The [coding ledger](docs/coding-ledger.md) separates that work from the later redesign, fixes, documentation and recordings. The current application includes the later work.
 
